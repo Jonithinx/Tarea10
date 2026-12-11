@@ -11,21 +11,16 @@ Además de las pantallas principales, la app revisa si hay conexión antes de ha
 - `CommunityToolkit.Maui` para notificaciones (`Snackbar`) y convertidores en XAML
 - `HttpClient` con timeout de 10 segundos y `Microsoft.Maui.Networking.Connectivity`
 
-## Cómo probarlo o instalar el APK
+## Cómo instalar y probar la app
+
+No necesitas configurar nada ni compilar el proyecto para probarla: la aplicación ya viene lista para usar y se conecta directamente a la API pública.
 
 1. Descarga el archivo `GestorUsuarios-v1.0-release.apk` desde la sección de **Releases** de este repositorio.
-2. Instálalo en un teléfono Android (habilitando fuentes desconocidas si es necesario) o en un emulador con:
-   ```bash
-   adb install GestorUsuarios-v1.0-release.apk
-   ```
-3. Si quieres compilarlo desde el código fuente:
-   ```bash
-   dotnet build Tarea10App/Tarea10App.csproj -f net10.0-android -c Release
-   ```
+2. Ábrelo en tu teléfono Android para instalarlo (acepta instalar desde fuentes desconocidas si el sistema lo pide) y ejecútalo.
 
 ## Pruebas realizadas
 
-Las pruebas se ejecutaron en un emulador Android (API 35) y también depurando con puntos de interrupción en el manejo de excepciones de `UserApiService` y en el evento `ConnectivityChanged` para verificar que la interfaz se actualizara en el hilo principal sin cerrar la aplicación.
+Las pruebas se ejecutaron en un emulador Android (API 35) y en un teléfono físico (Pixel 10 Pro), además de depurar con puntos de interrupción en el manejo de excepciones de `UserApiService` y en el evento `ConnectivityChanged` para verificar que la interfaz se actualizara en el hilo principal sin cerrar la aplicación.
 
 | Escenario | Qué se probó | Resultado |
 | --- | --- | --- |
