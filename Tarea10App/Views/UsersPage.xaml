@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Tarea10App.Views.Controls"
+             xmlns:models="clr-namespace:Tarea10App.Models"
+             xmlns:vm="clr-namespace:Tarea10App.ViewModels"
+             x:Class="Tarea10App.Views.UsersPage"
+             x:DataType="vm:UsersViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F8FAFC">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="+ Nuevo"
+                     Command="{Binding GoToCreateUserCommand}" />
+        <ToolbarItem Text="Recargar"
+                     Command="{Binding LoadUsersCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <!-- Banner de conectividad en tiempo real -->
+        <controls:OfflineBannerView Grid.Row="0" />
+
+        <!-- Barra de búsqueda -->
+        <Border Grid.Row="1"
+                Margin="16,12,16,6"
+                Padding="4,0"
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12">
+            <SearchBar Placeholder="Buscar por nombre, usuario o correo..."
+                       Text="{Binding SearchQuery}"
+                       BackgroundColor="Transparent"
+                       TextColor="#0F172A"
+                       PlaceholderColor="#64748B" />
+        </Border>
+
+        <!-- Tarjeta de error con botón Reintentar -->
+        <controls:ErrorCardView Grid.Row="2" />
+
+        <!-- Listado de usuarios con RefreshView -->
+        <RefreshView Grid.Row="3"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshUsersCommand}"
+                     RefreshColor="#10B981">
+            <CollectionView ItemsSource="{Binding Users}"
+                            SelectionMode="None"
+                            Margin="16,4,16,16">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Padding="24"
+                                         Spacing="8">
+                        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                           IsVisible="{Binding IsBusy}"
+                                           Color="#10B981" />
+                        <Label Text="No hay usuarios para mostrar"
+                               TextColor="#64748B"
+                               FontSize="15"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:User">
+                        <Border Margin="0,6"
+                                Padding="14"
+                                BackgroundColor="White"
+                                Stroke="#E2E8F0"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:UsersViewModel}}, Path=GoToDetailCommand}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="14">
+                                <Border Grid.Column="0"
+                                        WidthRequest="48"
+                                        HeightRequest="48"
+                                        BackgroundColor="#D1FAE5"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 24"
+                                        VerticalOptions="Center">
+                                    <Label Text="{Binding Initials}"
+                                           TextColor="#065F46"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           TextColor="#0F172A"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Text="{Binding Username, StringFormat='@{0}'}"
+                                           TextColor="#10B981"
+                                           FontSize="13"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Email}"
+                                           TextColor="#64748B"
+                                           FontSize="13"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2"
+                                       Text="›"
+                                       TextColor="#94A3B8"
+                                       FontSize="24"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
+

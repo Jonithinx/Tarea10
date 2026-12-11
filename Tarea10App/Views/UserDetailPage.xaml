@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Tarea10App.Views.Controls"
+             xmlns:vm="clr-namespace:Tarea10App.ViewModels"
+             x:Class="Tarea10App.Views.UserDetailPage"
+             x:DataType="vm:UserDetailViewModel"
+             Title="{Binding Title}"
+             BackgroundColor="#F8FAFC">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <controls:OfflineBannerView Grid.Row="0" />
+        <controls:ErrorCardView Grid.Row="1" />
+
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="16" Spacing="16">
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="#10B981"
+                                   HorizontalOptions="Center" />
+
+                <Border BackgroundColor="White"
+                        Stroke="#E2E8F0"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 16"
+                        Padding="20"
+                        IsVisible="{Binding User, Converter={StaticResource IsNotNullConverter}}">
+                    <VerticalStackLayout Spacing="12">
+                        <Border WidthRequest="72"
+                                HeightRequest="72"
+                                BackgroundColor="#10B981"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 36"
+                                HorizontalOptions="Center">
+                            <Label Text="{Binding User.Initials}"
+                                   TextColor="White"
+                                   FontSize="26"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <Label Text="{Binding User.Name}"
+                               TextColor="#0F172A"
+                               FontSize="22"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+
+                        <Label Text="{Binding User.Username, StringFormat='@{0}'}"
+                               TextColor="#10B981"
+                               FontSize="15"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+
+                        <BoxView HeightRequest="1" Color="#E2E8F0" Margin="0,4" />
+
+                        <Label Text="Información de contacto"
+                               TextColor="#475569"
+                               FontSize="13"
+                               FontAttributes="Bold" />
+
+                        <Label Text="{Binding User.Email, StringFormat='Correo: {0}'}"
+                               TextColor="#0F172A"
+                               FontSize="15" />
+                        <Label Text="{Binding User.Phone, StringFormat='Teléfono: {0}'}"
+                               TextColor="#0F172A"
+                               FontSize="15" />
+                        <Label Text="{Binding User.Website, StringFormat='Sitio web: {0}'}"
+                               TextColor="#0F172A"
+                               FontSize="15" />
+
+                        <BoxView HeightRequest="1" Color="#E2E8F0" Margin="0,4" />
+
+                        <Label Text="Dirección y Empresa"
+                               TextColor="#475569"
+                               FontSize="13"
+                               FontAttributes="Bold" />
+
+                        <Label Text="{Binding User.Address.FullAddress, StringFormat='Dirección: {0}'}"
+                               TextColor="#0F172A"
+                               FontSize="14" />
+                        <Label Text="{Binding User.Company.Name, StringFormat='Empresa: {0}'}"
+                               TextColor="#0F172A"
+                               FontSize="14" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
+

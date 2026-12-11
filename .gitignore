@@ -1,0 +1,17 @@
+# .NET / MAUI
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/
+*.apk
+*.aab
+*.keystore
+*.jks
+TestResults/
+*.log
+.DS_Store
+
